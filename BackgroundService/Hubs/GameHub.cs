@@ -29,6 +29,9 @@ namespace BackgroundService.Hubs
             await Clients.Caller.SendAsync("GameInfo", new GameInfoDTO()
             {
                 // TODO: Remplir l'information avec les 2 nouveaux features (nbWins et multiplierCost)
+                NbWins = player.NbWins,
+                CoutMultiplier = Game.MULTIPLIER_BASE_PRICE
+                
             });
         }
 
@@ -44,5 +47,9 @@ namespace BackgroundService.Hubs
         }
 
         // Ajouter une méthode pour pouvoir acheter un multiplier
+        public void AcheterMultiplier(string userId)
+        {
+            _game.AcheterMultiplier(userId);
+        }
     }
 }
