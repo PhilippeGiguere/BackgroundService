@@ -62,7 +62,7 @@ setMultiplier(1);
       // TODO: Si le joueur a gagné, on augmene nbWins
       let username = sessionStorage.getItem("username");
       if(data.winners!=null && data.winners.indexOf(username!)>=0){
-        setNbWins(nbWins=>nbWins+1);
+        setNbWins((nbWins:number)=>nbWins+1);
       }
       if(data.nbClicks > 0){
         let phrase = " a gagné avec ";
@@ -80,7 +80,7 @@ setMultiplier(1);
       .then(() => {
         console.log("Connecté au Hub");
       })
-      .catch(err => console.log('Error while starting connection: ' + err))
+      .catch((err:Error) => console.log('Error while starting connection: ' + err))
 
     setHubConnection(newHubConnection);
   }
